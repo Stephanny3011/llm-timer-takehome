@@ -24,6 +24,16 @@ For example:
 
 You can extend the browser app or build a companion CLI. Choose your own language, model, and integration approach. The tools only need to operate the timers. No shell or filesystem actions, hosting, or UI polish are expected. AI coding tools are fine; be ready to explain how your implementation works. If model access is a blocker, get in touch.
 
+## Optional no-cost model access
+
+Use any model and provider you prefer; no purchase is required. One option is OpenRouter:
+
+1. Create an [OpenRouter API key](https://openrouter.ai/keys).
+2. Copy `.env.example` to `.env` and set `OPENROUTER_API_KEY`. The example suggests `nvidia/nemotron-3.5-lightning:free`, a tool-capable model. You can choose a different model if the free endpoint is unavailable or rate-limited.
+3. Run `npm start`. It loads the project’s `.env` automatically if present. Exported environment variables take precedence. Your own server-side handler can read `process.env.OPENROUTER_API_KEY` and `process.env.OPENROUTER_MODEL`.
+
+This only supplies configuration; the starter does not call OpenRouter or any other model. `.env` is ignored by Git. If you can’t get access to a suitable model, get in touch.
+
 ## Optional browser chat hook
 
 The chat panel already sends `POST /api/chat`. No model is configured in the starter, so it shows “Chat is not connected yet.” To use it, pass your own `chat` handler into `createTimerServer({ chat: yourHandler })` in `src/server.js`. The handler receives `{ messages, store }`, where `store` is the same timer store used by the manual controls. Return a non-empty reply string; the server responds with `{ "reply": "..." }`.

@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
+import { loadEnvFile } from 'node:process';
 import { pathToFileURL } from 'node:url';
 import { createTimerStore, TimerError } from './timers.js';
 
@@ -80,6 +81,11 @@ export function createTimerServer({ store = createTimerStore(), chat } = {}) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  try {
+    loadEnvFile(new URL('../.env', import.meta.url));
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
   const host = '127.0.0.1';
   const port = 3000;
   // Plug your chat handler in here: createTimerServer({ chat: yourHandler }).
