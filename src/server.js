@@ -3,6 +3,7 @@ import { createServer } from 'node:http';
 import { loadEnvFile } from 'node:process';
 import { pathToFileURL } from 'node:url';
 import { createTimerStore, TimerError } from './timers.js';
+import { chatHandler} from './chat.js';
 
 const assets = new Map([
   ['/', ['index.html', 'text/html']],
@@ -89,5 +90,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const host = '127.0.0.1';
   const port = 3000;
   // Plug your chat handler in here: createTimerServer({ chat: yourHandler }).
-  createTimerServer().listen(port, host, () => console.log(`Timer Workbench: http://${host}:${port}`));
+  createTimerServer({chat: chatHandler}).listen(port, host, () => console.log(`Timer Workbench: http://${host}:${port}`));
 }
