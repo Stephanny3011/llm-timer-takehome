@@ -1,6 +1,5 @@
 # Timer Workbench — developer take-home
-
-The starter is a working local app for named timers. Your task is to **let a real LLM operate those timers through tools**. We provide the browser interface (including an optional chat panel), timer logic, and local HTTP API; you decide how to connect the model.
+A Node.js timer workbench connected to an OpenRouter LLM via tool calling, allowing users to manage live timers in plain English.
 
 ## Run the starter
 
