@@ -20,3 +20,18 @@ The chat handler in `src/chat.js` connects OpenRouter (`nvidia/nemotron-3.5-ligh
 ```env
 OPENROUTER_API_KEY=your_openrouter_api_key
 OPENROUTER_MODEL=nvidia/nemotron-3.5-lightning:free
+
+2. Run the starter tests:
+
+```bash
+npm test
+```
+
+3. Start the server:
+
+```bash
+npm start
+```
+
+The server listens at `http://127.0.0.1:3000` and logs every tool invocation to the console using `[TOOL CALL]`, `[TOOL RESULT]`, and `[TOOL ERROR]`.
+
