@@ -116,6 +116,7 @@ Calls `list_timers`, confirms no matching timer exists, and reports this clearly
 
 - **OpenRouter as the LLM provider:** OpenRouter (`nvidia/nemotron-3.5-lightning:free`) was chosen because it was recommended in the exercise instructions as a free, no-purchase option to integrate tool calling.
 - **Development environment:** Built and tested entirely from the macOS Terminal on a MacBook Air (2017) running macOS Monterey (Node.js v22.14.0).
+- - **AI-assisted workflow:** Used Gemini AI (Helium) as an assistant for troubleshooting, verifying tool-calling behavior, and refining documentation during the exercise.
 
 ## Future Improvements
 
