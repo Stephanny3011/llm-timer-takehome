@@ -92,7 +92,7 @@ Calls `start_timer` with `durationSeconds: 600`.
 
 
 
-2. **Compare and pause the shortest timer:**
+3. **Compare and pause the shortest timer:**
 
 ```bash
 curl -s -X POST [http://127.0.0.1:3000/api/chat](http://127.0.0.1:3000/api/chat) \
@@ -102,21 +102,20 @@ curl -s -X POST [http://127.0.0.1:3000/api/chat](http://127.0.0.1:3000/api/chat)
 
 Calls `list_timers` to inspect current `remainingSeconds`, then calls `pause_timer` with the ID of the timer with less time left.
 
-3. **Handle a missing timer:**
+4. **Handle a missing timer:**
 
 ```bash
 curl -s -X POST [http://127.0.0.1:3000/api/chat](http://127.0.0.1:3000/api/chat) \
   -H "Content-Type: application/json" \
-  -d '{"messages":[{"role":"user","content":"Cancel the coffee timer"}]}'
+  -d '{"messages":[{"role":"user","content":"Cancel the shower timer"}]}'
 ```
 
 Calls `list_timers`, confirms no matching timer exists, and reports this clearly without modifying active timers.
 
-## Design Decisions
+## Implementation Decisions
 
-- **Bounded tool-calling loop:** Uses a `5`-step loop (`for (let step = 0; step < 5; step++)`) to support multi-step actions (e.g., `list_timers` followed by `pause_timer`) while preventing infinite loops.
-- **Live store as the source of truth:** The system prompt requires calling `list_timers` before pausing or canceling by name or condition so the model always acts on exact IDs and real-time `remainingSeconds`.
-- **Structured error handling:** Store errors are caught and returned to the model as `{ code, error }` JSON payloads, allowing clear user-facing responses without crashing the server.
+- **OpenRouter as the LLM provider:** OpenRouter (`nvidia/nemotron-3.5-lightning:free`) was chosen because it was recommended in the exercise instructions as a free, no-purchase option to integrate tool calling.
+- **Development environment:** Built and tested entirely from the macOS Terminal on a MacBook Air (2017) running macOS Monterey (Node.js v22.14.0).
 
 ## Future Improvements
 
